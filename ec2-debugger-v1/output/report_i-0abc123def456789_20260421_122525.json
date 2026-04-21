@@ -1,0 +1,67 @@
+{
+  "instance_id": "i-0abc123def456789",
+  "instance_status": "impaired",
+  "overall_severity": "critical",
+  "summary": "The application is experiencing high memory usage, leading to failures in allocating memory for request handlers and the eventual termination of the application process.",
+  "root_cause": "The application is consuming excessive memory, causing the kernel to start killing processes and leading to a crash loop",
+  "findings": {
+    "log_summary": {
+      "issue": "The application is experiencing high memory usage, leading to failures in allocating memory for request handlers and the eventual termination of the application process.",
+      "severity": "high",
+      "probable_cause": "The application is consuming too much memory, likely due to a memory leak or an issue with the application's memory management.",
+      "supporting_evidence": [
+        "2024-04-15 10:15:00 WARNING kernel: Memory usage at 78%",
+        "2024-04-15 10:25:30 ERROR app: Failed to allocate memory for request handler",
+        "2024-04-15 10:26:00 ERROR kernel: Out of memory: Kill process 3821 (java) score 900"
+      ],
+      "suggested_fix": "Investigate the application's memory usage and identify the cause of the high memory consumption. Implement strategies to optimize memory usage, such as identifying and fixing memory leaks or adjusting application configuration to better manage memory."
+    },
+    "error_classification": {
+      "issue": "OOM (Out of Memory)",
+      "severity": "high",
+      "probable_cause": "The application is consuming too much memory, causing the kernel to start killing processes to free up memory.",
+      "supporting_evidence": [
+        "2024-04-15 10:26:00 ERROR kernel: Out of memory: Kill process 3821 (java) score 900",
+        "2024-04-15 10:26:01 ERROR kernel: Killed process 3821 (java) total-vm:8192000kB",
+        "2024-04-15 10:26:21 ERROR kernel: Out of memory: Kill process 3902 (java) score 910",
+        "2024-04-15 10:26:22 ERROR kernel: Killed process 3902 (java) total-vm:8192000kB",
+        "2024-04-15 10:26:36 ERROR kernel: Out of memory: Kill process 3985 (java) score 920"
+      ],
+      "suggested_fix": "Investigate the memory usage of the application and optimize it to reduce memory consumption. Consider scaling up the EC2 instance with more memory, or scaling out by adding more instances behind a load balancer."
+    },
+    "resource_analysis": {
+      "issue": "The CPU and memory utilization are both above the critical thresholds, indicating high resource pressure",
+      "severity": "critical",
+      "probable_cause": "The application running on this EC2 instance is consuming excessive CPU and memory resources, leading to high utilization",
+      "supporting_evidence": [
+        "cpu_utilization_percent: 97.4 (critical)",
+        "memory_used_percent: 94.1 (critical)"
+      ],
+      "suggested_fix": "Investigate the application running on the instance to identify the cause of the high resource consumption, and consider scaling the instance type or adding more instances to the deployment to handle the increased load"
+    },
+    "pattern_detection": {
+      "issue": "Crash loop detected",
+      "severity": "high",
+      "probable_cause": "Insufficient memory leading to repeated process crashes and service failures",
+      "supporting_evidence": [
+        "2024-04-15 10:25:30 ERROR app: Failed to allocate memory for request handler",
+        "2024-04-15 10:26:20 ERROR app: Failed to allocate memory for request handler",
+        "2024-04-15 10:26:35 ERROR app: Failed to allocate memory for request handler",
+        "2024-04-15 10:26:40 ERROR systemd: app.service: Start request repeated too quickly"
+      ],
+      "suggested_fix": "Increase the available memory for the application, either by allocating more resources to the host or by optimizing the application's memory usage. Monitor the application's memory consumption and scale resources accordingly."
+    }
+  },
+  "recommended_actions": [
+    "Investigate the application's memory usage and identify the cause of the high memory consumption, such as memory leaks or inefficient memory management",
+    "Implement strategies to optimize the application's memory usage, such as adjusting configuration or modifying the application code to better manage memory",
+    "Consider scaling up the EC2 instance with more memory or scaling out by adding more instances behind a load balancer to handle the increased load",
+    "Monitor the application's memory consumption and scale resources accordingly to maintain stability and performance",
+    "Implement logging and alerting to proactively detect and respond to high memory usage and OOM issues"
+  ],
+  "supporting_evidence": [
+    "2024-04-15 10:25:30 ERROR app: Failed to allocate memory for request handler",
+    "2024-04-15 10:26:00 ERROR kernel: Out of memory: Kill process 3821 (java) score 900",
+    "cpu_utilization_percent: 97.4 (critical), memory_used_percent: 94.1 (critical)"
+  ]
+}

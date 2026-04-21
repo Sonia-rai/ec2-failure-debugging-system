@@ -1,0 +1,40 @@
+{
+  "instance_id": "i-0abc123def456789",
+  "instance_status": "impaired",
+  "region": "us-east-1",
+  "metrics": {
+    "cpu_utilization_percent": 97.4,
+    "memory_used_percent": 94.1,
+    "disk_used_percent": 88.6,
+    "network_in_bytes": 1024,
+    "network_out_bytes": 512
+  },
+  "logs": [
+    "2024-04-15 10:00:01 INFO  sshd: Accepted publickey for ec2-user",
+    "2024-04-15 10:01:15 INFO  systemd: Starting application service...",
+    "2024-04-15 10:01:20 INFO  app: Server started on port 8080",
+    "2024-04-15 10:15:00 WARNING kernel: Memory usage at 78%",
+    "2024-04-15 10:20:10 WARNING app: Response time degrading, avg 2300ms",
+    "2024-04-15 10:25:30 ERROR app: Failed to allocate memory for request handler",
+    "2024-04-15 10:25:31 ERROR app: Failed to allocate memory for request handler",
+    "2024-04-15 10:25:32 ERROR app: Failed to allocate memory for request handler",
+    "2024-04-15 10:26:00 ERROR kernel: Out of memory: Kill process 3821 (java) score 900",
+    "2024-04-15 10:26:01 ERROR kernel: Killed process 3821 (java) total-vm:8192000kB",
+    "2024-04-15 10:26:05 WARNING systemd: app.service: Main process exited, code=killed",
+    "2024-04-15 10:26:06 ERROR systemd: app.service: Failed with result 'signal'",
+    "2024-04-15 10:26:07 ERROR systemd: Failed to start application service",
+    "2024-04-15 10:26:10 WARNING systemd: Trying to restart app.service (attempt 1/3)",
+    "2024-04-15 10:26:20 ERROR app: Failed to allocate memory for request handler",
+    "2024-04-15 10:26:21 ERROR kernel: Out of memory: Kill process 3902 (java) score 910",
+    "2024-04-15 10:26:22 ERROR kernel: Killed process 3902 (java) total-vm:8192000kB",
+    "2024-04-15 10:26:25 WARNING systemd: Trying to restart app.service (attempt 2/3)",
+    "2024-04-15 10:26:35 ERROR app: Failed to allocate memory for request handler",
+    "2024-04-15 10:26:36 ERROR kernel: Out of memory: Kill process 3985 (java) score 920",
+    "2024-04-15 10:26:37 WARNING systemd: Trying to restart app.service (attempt 3/3)",
+    "2024-04-15 10:26:40 ERROR systemd: app.service: Start request repeated too quickly",
+    "2024-04-15 10:26:41 ERROR systemd: app.service entered failed state",
+    "2024-04-15 10:27:00 INFO  crond: No space left on device — skipping log rotation",
+    "2024-04-15 10:27:05 ERROR kernel: EXT4-fs error: disk full on /dev/xvda1",
+    "2024-04-15 10:27:10 ERROR sshd: fatal: Cannot write to /var/log/auth.log: No space left"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "instance_id": "i-0abc123def456789",
+  "instance_status": "impaired",
+  "overall_severity": "critical",
+  "summary": "The application is experiencing memory exhaustion, leading to repeated crashes and service failures.",
+  "root_cause": "The application is consuming excessive amounts of memory, causing the system to run out of available memory resources and triggering repeated crashes and OOM kills",
+  "findings": {
+    "log_summary": {
+      "issue": "The application is experiencing memory exhaustion, leading to repeated crashes and service failures.",
+      "severity": "high",
+      "probable_cause": "The application is consuming excessive amounts of memory, causing the system to run out of available memory resources.",
+      "supporting_evidence": [
+        "2024-04-15 10:25:30 ERROR app: Failed to allocate memory for request handler",
+        "2024-04-15 10:26:00 ERROR kernel: Out of memory: Kill process 3821 (java) score 900",
+        "2024-04-15 10:26:21 ERROR kernel: Out of memory: Kill process 3902 (java) score 910"
+      ],
+      "suggested_fix": "Investigate the application's memory usage and optimize its memory consumption, or scale the system resources (e.g., increase EC2 instance memory) to accommodate the application's needs."
+    },
+    "error_classification": {
+      "issue": "OOM (Out of Memory)",
+      "severity": "high",
+      "probable_cause": "The application is consuming too much memory, causing the kernel to start killing processes to free up memory.",
+      "supporting_evidence": [
+        "2024-04-15 10:26:00 ERROR kernel: Out of memory: Kill process 3821 (java) score 900",
+        "2024-04-15 10:26:01 ERROR kernel: Killed process 3821 (java) total-vm:8192000kB",
+        "2024-04-15 10:26:21 ERROR kernel: Out of memory: Kill process 3902 (java) score 910",
+        "2024-04-15 10:26:22 ERROR kernel: Killed process 3902 (java) total-vm:8192000kB",
+        "2024-04-15 10:26:36 ERROR kernel: Out of memory: Kill process 3985 (java) score 920"
+      ],
+      "suggested_fix": "Increase the memory limit for the application, optimize memory usage, or scale up the EC2 instance to have more available memory."
+    },
+    "resource_analysis": {
+      "issue": "CPU and memory utilization are critically high",
+      "severity": "critical",
+      "probable_cause": "The application running on this EC2 instance is consuming excessive CPU and memory resources",
+      "supporting_evidence": [
+        "cpu_utilization_percent: 97.4 (critical)",
+        "memory_used_percent: 94.1 (critical)"
+      ],
+      "suggested_fix": "Identify and optimize the resource-intensive processes running on the instance, consider scaling up the instance type or adding more instances to the fleet"
+    },
+    "pattern_detection": {
+      "issue": "Crash loop detected",
+      "severity": "high",
+      "probable_cause": "Insufficient memory leading to repeated allocation failures",
+      "supporting_evidence": [
+        "2024-04-15 10:25:30 ERROR app: Failed to allocate memory for request handler",
+        "2024-04-15 10:25:31 ERROR app: Failed to allocate memory for request handler",
+        "2024-04-15 10:25:32 ERROR app: Failed to allocate memory for request handler",
+        "2024-04-15 10:26:20 ERROR app: Failed to allocate memory for request handler",
+        "2024-04-15 10:26:35 ERROR app: Failed to allocate memory for request handler"
+      ],
+      "suggested_fix": "1. Investigate the root cause of the high memory usage (78% as per the warning).\n2. Optimize the application to reduce memory consumption or scale up the system resources."
+    }
+  },
+  "recommended_actions": [
+    "Investigate the application's memory usage and optimize its memory consumption to reduce the load on the system",
+    "Consider scaling up the EC2 instance to provide more memory resources to accommodate the application's needs",
+    "If the above steps do not resolve the issue, consider adding more instances to the fleet to distribute the load and provide redundancy"
+  ],
+  "supporting_evidence": [
+    "The application is consuming excessive amounts of memory, causing the system to run out of available memory resources",
+    "The kernel is killing processes due to out of memory conditions",
+    "CPU and memory utilization are critically high, indicating resource-intensive processes running on the instance"
+  ]
+}

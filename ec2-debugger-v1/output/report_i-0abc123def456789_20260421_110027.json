@@ -1,0 +1,65 @@
+{
+  "instance_id": "i-0abc123def456789",
+  "instance_status": "impaired",
+  "overall_severity": "critical",
+  "summary": "The application is running out of memory, causing processes to be killed and the service to fail to start",
+  "root_cause": "The application is consuming too much memory, leading to Out of Memory (OOM) conditions and the kernel killing processes in an attempt to free up memory for the system",
+  "findings": {
+    "log_summary": {
+      "issue": "The application is running out of memory, causing processes to be killed and the service to fail to start",
+      "severity": "high",
+      "probable_cause": "The application is consuming too much memory, likely due to a memory leak or increased workload",
+      "supporting_evidence": [
+        "2024-04-15 10:25:30 ERROR app: Failed to allocate memory for request handler",
+        "2024-04-15 10:26:00 ERROR kernel: Out of memory: Kill process 3821 (java) score 900",
+        "2024-04-15 10:26:21 ERROR kernel: Out of memory: Kill process 3902 (java) score 910"
+      ],
+      "suggested_fix": "Increase the memory allocation for the application or investigate the root cause of the high memory usage and optimize the application"
+    },
+    "error_classification": {
+      "issue": "OOM (Out of Memory)",
+      "severity": "critical",
+      "probable_cause": "The application is consuming too much memory, causing the kernel to kill processes in order to free up memory for the system.",
+      "supporting_evidence": [
+        "2024-04-15 10:25:30 ERROR app: Failed to allocate memory for request handler",
+        "2024-04-15 10:26:00 ERROR kernel: Out of memory: Kill process 3821 (java) score 900",
+        "2024-04-15 10:26:01 ERROR kernel: Killed process 3821 (java) total-vm:8192000kB"
+      ],
+      "suggested_fix": "Optimize the application's memory usage, possibly by scaling the resources (e.g. increasing memory allocation) or identifying and addressing memory leaks. Consider using a tool like Heap Dump Analyzer to identify the root cause of the memory issues."
+    },
+    "resource_analysis": {
+      "issue": "CPU and memory usage are critically high",
+      "severity": "critical",
+      "probable_cause": "The application or service running on this EC2 instance is consuming too many system resources",
+      "supporting_evidence": [
+        "cpu_utilization_percent: 97.4 (critical threshold > 95%)",
+        "memory_used_percent: 94.1 (critical threshold > 90%)"
+      ],
+      "suggested_fix": "Analyze the application's resource usage, identify and optimize any resource-intensive processes, or consider scaling up the instance type or adding more instances to the deployment."
+    },
+    "pattern_detection": {
+      "issue": "Crash loop detected",
+      "severity": "high",
+      "probable_cause": "Insufficient memory leading to repeated process terminations",
+      "supporting_evidence": [
+        "2024-04-15 10:25:30 ERROR app: Failed to allocate memory for request handler",
+        "2024-04-15 10:26:20 ERROR app: Failed to allocate memory for request handler",
+        "2024-04-15 10:26:35 ERROR app: Failed to allocate memory for request handler",
+        "2024-04-15 10:26:40 ERROR systemd: app.service: Start request repeated too quickly"
+      ],
+      "suggested_fix": "Increase memory allocation for the application or optimize memory usage. Monitor application behavior and add auto-scaling or load-shedding mechanisms to prevent OOM conditions."
+    }
+  },
+  "recommended_actions": [
+    "Immediately increase the memory allocation for the application to provide more headroom and prevent OOM conditions",
+    "Investigate and address the root cause of the high memory usage, potentially using a tool like Heap Dump Analyzer to identify memory leaks or other inefficient memory usage patterns",
+    "Optimize the application's memory usage by profiling and refactoring any resource-intensive components or processes",
+    "Consider scaling up the instance type or adding more instances to the deployment to provide additional system resources",
+    "Implement auto-scaling or load-shedding mechanisms to automatically adjust resources and prevent OOM conditions in the future"
+  ],
+  "supporting_evidence": [
+    "The application is failing to allocate memory for request handlers, causing the service to fail to start",
+    "The kernel is killing high-scoring processes (java) due to out of memory conditions",
+    "CPU and memory utilization are critically high, exceeding 95% and 90% respectively"
+  ]
+}

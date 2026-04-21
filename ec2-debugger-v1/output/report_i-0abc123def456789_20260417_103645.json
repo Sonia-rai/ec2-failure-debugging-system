@@ -1,0 +1,65 @@
+{
+  "instance_id": "i-0abc123def456789",
+  "instance_status": "impaired",
+  "overall_severity": "critical",
+  "summary": "The application experienced multiple out-of-memory errors, leading to the application service crashing and the system running out of disk space.",
+  "root_cause": "The application is not properly managing memory, resulting in repeated failures to allocate memory for request handlers, causing the kernel to kill the application processes and eventually leading to the system running out of disk space",
+  "findings": {
+    "log_summary": {
+      "issue": "The application experienced multiple out-of-memory errors, leading to the application service crashing and the system running out of disk space.",
+      "severity": "critical",
+      "probable_cause": "The application was not properly managing memory, resulting in repeated failures to allocate memory for request handlers, which caused the kernel to kill the application processes and eventually led to the system running out of disk space.",
+      "supporting_evidence": [
+        "2024-04-15 10:25:30 ERROR app: Failed to allocate memory for request handler",
+        "2024-04-15 10:26:00 ERROR kernel: Out of memory: Kill process 3821 (java) score 900",
+        "2024-04-15 10:27:05 ERROR kernel: EXT4-fs error: disk full on /dev/xvda1"
+      ],
+      "suggested_fix": "Investigate the application's memory management and optimize its resource usage. Consider increasing the EC2 instance's memory or allocating more swap space to handle the application's memory requirements."
+    },
+    "error_classification": {
+      "issue": "OOM (Out of Memory)",
+      "severity": "high",
+      "probable_cause": "The application's memory usage grew too large, causing the kernel to start killing processes to free up memory.",
+      "supporting_evidence": [
+        "2024-04-15 10:25:30 ERROR app: Failed to allocate memory for request handler",
+        "2024-04-15 10:26:00 ERROR kernel: Out of memory: Kill process 3821 (java) score 900",
+        "2024-04-15 10:26:01 ERROR kernel: Killed process 3821 (java) total-vm:8192000kB"
+      ],
+      "suggested_fix": "Increase the memory limit for the application or optimize its memory usage. Consider scaling up the EC2 instance to provide more memory."
+    },
+    "resource_analysis": {
+      "issue": "CPU and memory usage are critically high",
+      "severity": "critical",
+      "probable_cause": "Excessive workload on the EC2 instance",
+      "supporting_evidence": [
+        "cpu_utilization_percent: 97.4% (critical > 95%)",
+        "memory_used_percent: 94.1% (critical > 90%)"
+      ],
+      "suggested_fix": "Scale up the EC2 instance to a larger instance type with more CPU and memory resources, or add additional EC2 instances behind a load balancer to distribute the workload"
+    },
+    "pattern_detection": {
+      "issue": "Crash loop detected due to out-of-memory errors",
+      "severity": "high",
+      "probable_cause": "Insufficient memory allocated to the Java application",
+      "supporting_evidence": [
+        "2024-04-15 10:25:30 ERROR app: Failed to allocate memory for request handler",
+        "2024-04-15 10:26:20 ERROR app: Failed to allocate memory for request handler",
+        "2024-04-15 10:26:35 ERROR app: Failed to allocate memory for request handler",
+        "2024-04-15 10:26:40 ERROR systemd: app.service: Start request repeated too quickly"
+      ],
+      "suggested_fix": "Increase the memory allocation for the Java application, either by adjusting the JVM heap size or by provisioning a machine with more RAM. Additionally, monitor the application's memory usage and consider scaling out the application if the memory requirements are consistently high."
+    }
+  },
+  "recommended_actions": [
+    "Investigate the application's memory management and optimize its resource usage",
+    "Consider increasing the EC2 instance's memory or allocating more swap space to handle the application's memory requirements",
+    "Scale up the EC2 instance to a larger instance type with more CPU and memory resources, or add additional EC2 instances behind a load balancer to distribute the workload",
+    "Increase the memory allocation for the Java application, either by adjusting the JVM heap size or by provisioning a machine with more RAM",
+    "Monitor the application's memory usage and consider scaling out the application if the memory requirements are consistently high"
+  ],
+  "supporting_evidence": [
+    "2024-04-15 10:25:30 ERROR app: Failed to allocate memory for request handler",
+    "2024-04-15 10:26:00 ERROR kernel: Out of memory: Kill process 3821 (java) score 900",
+    "2024-04-15 10:27:05 ERROR kernel: EXT4-fs error: disk full on /dev/xvda1"
+  ]
+}
